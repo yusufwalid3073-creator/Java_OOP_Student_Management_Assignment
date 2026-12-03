@@ -13,6 +13,7 @@ public class Main {
         }
         return null;
     }
+
     public static boolean checkIDIsExist(int id, Student[] students) {
         boolean flag = false;
 
@@ -51,16 +52,14 @@ public class Main {
     }
 
     public static void searchByID(Student[] students, int id) {
-        Student s=findById(students,id);
-        if(s==null){
+        Student s = findById(students, id);
+        if (s == null) {
             System.out.println("Student Not Found");
 
-        }else {
+        } else {
             s.displayInfo();
 
         }
-
-
 
 
     }
@@ -68,17 +67,17 @@ public class Main {
     public static void updatesGrade(Student[] students) {
         System.out.println("Enter The ID");
         int updatesGradeID = sc.nextInt();
-        Student s=findById(students,updatesGradeID);
-        if (s==null) {
+        Student s = findById(students, updatesGradeID);
+        if (s == null) {
             System.out.println("student not found");
             return;
-        }else {
-        System.out.println("Enter The Grade In Math");
-        double updateMathGrade = generateAndCheckGrade();
+        } else {
+            System.out.println("Enter The Grade In Math");
+            double updateMathGrade = generateAndCheckGrade();
             s.setMathGrade(updateMathGrade);
-        System.out.println("Enter The Grade In Science");
-        double updateScienceGrade = generateAndCheckGrade();
-        s.setScienceGrade(updateScienceGrade);
+            System.out.println("Enter The Grade In Science");
+            double updateScienceGrade = generateAndCheckGrade();
+            s.setScienceGrade(updateScienceGrade);
             System.out.println("Grades Updated Successfully");
 
         }
@@ -96,7 +95,7 @@ public class Main {
         students[index].displayInfo();
     }
 
-    public static void displayPassed(Student []students) {
+    public static void displayPassed(Student[] students) {
         int countFailed = 0;
         for (int i = 0; i < students.length; i++) {
             if (students[i].getStatus().equalsIgnoreCase("Pass")) {
@@ -110,7 +109,7 @@ public class Main {
 
     }
 
-    public static void passAndFailTotals(Student []students) {
+    public static void passAndFailTotals(Student[] students) {
         int totalStudents = Student.getStudentCount();
         int passedCounter = 0;
         for (int i = 0; i < students.length; i++) {
@@ -124,34 +123,34 @@ public class Main {
         System.out.println("The Number Of Failed Students is : " + (totalStudents - passedCounter));
     }
 
-    public static void displaySortedByAverage(Student []students){
-        Student []sorted=new Student[students.length];
-        for (int i = 0; i <sorted.length ; i++) {
-            sorted[i]=students[i];
+    public static void displaySortedByAverage(Student[] students) {
+        Student[] sorted = new Student[students.length];
+        for (int i = 0; i < sorted.length; i++) {
+            sorted[i] = students[i];
         }
-        for (int i = 0; i < sorted.length-1 ; i++) {
-            for (int j = 0; j <sorted.length-1-i ; j++) {
-                if (sorted[j].getAverage()<sorted[j+1].getAverage()){
-                    Student temp=sorted[j];
-                    sorted[j]=sorted[j+1];
-                    sorted[j+1]=temp;
+        for (int i = 0; i < sorted.length - 1; i++) {
+            for (int j = 0; j < sorted.length - 1 - i; j++) {
+                if (sorted[j].getAverage() < sorted[j + 1].getAverage()) {
+                    Student temp = sorted[j];
+                    sorted[j] = sorted[j + 1];
+                    sorted[j + 1] = temp;
                 }
             }
         }
-        for (int i = 0; i <sorted.length ; i++) {
+        for (int i = 0; i < sorted.length; i++) {
             sorted[i].displayInfo();
         }
     }
     // ---------menu setup---------
 
-    public static void menu(Student []students) {
+    public static void menu(Student[] students) {
 
         int input;
         do {
             System.out.println("============================");
             System.out.println("1.Display All.\n2.Search by ID.\n3.Update Grades.\n4.Highest average.\n5.Display Passed Students\n6.Pass/fail totals\n7.Display Sorted By Average\n0.Exit");
             System.out.println("============================");
-             input = sc.nextInt();
+            input = sc.nextInt();
 
             switch (input) {
                 case 0:
@@ -177,12 +176,14 @@ public class Main {
                 case 6:
                     passAndFailTotals(students);
                     break;
-                case 7: displaySortedByAverage(students);
+                case 7:
+                    displaySortedByAverage(students);
+                    break;
                 default:
                     System.out.println("Enter valid Input...");
             }
 
-        } while (input!=0);
+        } while (input != 0);
     }
 
     public static void main(String[] args) {
@@ -198,12 +199,13 @@ public class Main {
             if (studentNum <= 0) {
                 System.out.println("Please Enter Positive Number");
             }
-        } while (studentNum<=0);
+        } while (studentNum <= 0);
 
         Student[] students = new Student[studentNum];
 // this loop for generate data into an array of object for each student
+        boolean flag;
         for (int i = 0; i < students.length; i++) {
-
+flag=true;
             do {
                 System.out.println("Enter Student ID");
                 studentID = sc.nextInt();
@@ -216,15 +218,18 @@ public class Main {
                     scienceGrade = generateAndCheckGrade();
                     students[i] = new Student(studentID, studentName, mathGrade, scienceGrade);
                     System.out.println("added ");
+                    flag=false;
 
-                } else {
+                }
+                else {
                     System.out.println("The ID Is Already Exist Try Again");
                 }
 
 
-            } while (studentNum<=0);
+            } while (flag);
 
         }
+
 
 
         menu(students);
